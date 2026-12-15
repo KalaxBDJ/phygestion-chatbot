@@ -15,6 +15,7 @@ const flowParaiso = require('./flows/paraiso');
 const flowAltea = require('./flows/altea');
 const flowVillasol = require('./flows/villasol');
 const flowLivorno = require('./flows/livorno');
+const flowBosqueSagrado = require('./flows/bosqueSagrado');
 const { idleFlow } = require('./flows/idle-custom');
 
 //Deprecated
@@ -41,6 +42,7 @@ const flows = [
     flowAltea,
     flowVillasol,
     flowLivorno,
+    flowBosqueSagrado,
     flowRestartFinish,
     idleFlow
 ]
