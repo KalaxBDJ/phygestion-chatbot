@@ -8,6 +8,7 @@ const flowNuevoMilenio = require('./nuevoMilenio');
 // const flowRoterdam = require('./roterdam'); //Deprecated
 const flowVillasol = require('./villasol');
 const flowLivorno = require('./livorno');
+const flowBosqueSagrado = require('./bosqueSagrado');
 
 const flowWelcome = addKeyword(EVENTS.WELCOME)
     .addAction(async (ctx, { gotoFlow }) => {
@@ -24,6 +25,7 @@ const flowWelcome = addKeyword(EVENTS.WELCOME)
         '*5.* NUEVO MILENIO 🏠',
         '*6.* VILLASOL 🏠',
         '*7.* LIVORNO 🏠',
+        '*8.* BOSQUE SAGRADO 🏠',
     ], { capture: true }, async (ctx, { gotoFlow, fallBack }) => {
         const option = ctx.body.trim();
         if (option === '1' || option === 'MOSAICO') {
@@ -40,8 +42,10 @@ const flowWelcome = addKeyword(EVENTS.WELCOME)
             return gotoFlow(flowVillasol);
         } else if (option === '7' || option === 'LIVORNO') {
             return gotoFlow(flowLivorno);
+        } else if (option === '8' || option === 'BOSQUE SAGRADO') {
+            return gotoFlow(flowBosqueSagrado);
         } else {
-            return fallBack('❌ Opción no válida. Responde con un número del 1 al 7.');
+            return fallBack('❌ Opción no válida. Responde con un número del 1 al 8.');
         }
 });
 
